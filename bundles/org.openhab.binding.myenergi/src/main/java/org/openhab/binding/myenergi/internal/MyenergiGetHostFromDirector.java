@@ -16,8 +16,6 @@ import java.net.URI;
 import java.net.URL;
 import java.util.concurrent.TimeUnit;
 
-import javax.validation.constraints.NotNull;
-
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jetty.client.HttpClient;
 import org.eclipse.jetty.client.api.Authentication;
@@ -52,7 +50,7 @@ public class MyenergiGetHostFromDirector {
      * @return the hostname to be used in the base URI
      * @throws ApiException
      */
-    public String getHostName(@NotNull HttpClient httpClient, @NotNull String hubSerialNumber) throws ApiException {
+    public String getHostName(HttpClient httpClient, String hubSerialNumber) throws ApiException {
         String directorHostname = "director.myenergi.net";
         try {
             URL directorURL = new URI("https", directorHostname, "/", null).toURL();
