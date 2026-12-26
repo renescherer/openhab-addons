@@ -24,11 +24,11 @@ import java.util.concurrent.TimeoutException;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
+import org.eclipse.jetty.client.Authentication;
+import org.eclipse.jetty.client.ContentResponse;
+import org.eclipse.jetty.client.DigestAuthentication;
 import org.eclipse.jetty.client.HttpClient;
-import org.eclipse.jetty.client.api.Authentication;
-import org.eclipse.jetty.client.api.ContentResponse;
-import org.eclipse.jetty.client.api.Request;
-import org.eclipse.jetty.client.util.DigestAuthentication;
+import org.eclipse.jetty.client.Request;
 import org.eclipse.jetty.http.HttpField;
 import org.eclipse.jetty.http.HttpHeader;
 import org.eclipse.jetty.http.HttpMethod;
@@ -441,11 +441,13 @@ public class MyenergiApiClient {
                         while ((innerLoop < 2) && !client.isStopped()) {
                             innerLoop++;
                             Request request = client.newRequest(url.toString()).method(HttpMethod.GET);
-                            request.header(HttpHeader.ACCEPT, "application/json, text/plain, */*");
-                            request.header(HttpHeader.ACCEPT_ENCODING, "gzip, deflate");
-                            request.header(HttpHeader.CONNECTION, "keep-alive");
-                            request.header(HttpHeader.CONTENT_TYPE, "application/json; utf-8");
-                            request.header(HttpHeader.USER_AGENT, API_USER_AGENT);
+                            request.headers(h -> {
+                                h.put(HttpHeader.ACCEPT, "application/json, text/plain, */*");
+                                h.put(HttpHeader.ACCEPT_ENCODING, "gzip, deflate");
+                                h.put(HttpHeader.CONNECTION, "keep-alive");
+                                h.put(HttpHeader.CONTENT_TYPE, "application/json; utf-8");
+                                h.put(HttpHeader.USER_AGENT, API_USER_AGENT);
+                            });
 
                             logger.debug("sending API request attempt# {}: {}", innerLoop, url.toString());
 
