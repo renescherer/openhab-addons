@@ -21,10 +21,10 @@ import java.net.HttpURLConnection;
 import java.time.DayOfWeek;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
+import org.eclipse.jetty.client.AuthenticationStore;
+import org.eclipse.jetty.client.ContentResponse;
 import org.eclipse.jetty.client.HttpClient;
-import org.eclipse.jetty.client.HttpContentResponse;
-import org.eclipse.jetty.client.HttpRequest;
-import org.eclipse.jetty.client.api.AuthenticationStore;
+import org.eclipse.jetty.client.Request;
 import org.eclipse.jetty.http.HttpFields;
 import org.eclipse.jetty.http.HttpMethod;
 import org.junit.jupiter.api.BeforeAll;
@@ -68,8 +68,8 @@ class MyenergiApiClientTest {
 
     private static AuthenticationStore authenticationStore = mock(AuthenticationStore.class);
     private static HttpClient httpClient = mock(HttpClient.class);
-    private static HttpRequest request = mock(HttpRequest.class);
-    private static HttpContentResponse response = mock(HttpContentResponse.class);
+    private static Request request = mock(Request.class);
+    private static ContentResponse response = mock(ContentResponse.class);
 
     private static MyenergiApiClient api = new MyenergiApiClient(httpClient);
 

@@ -1,6 +1,6 @@
 # myenergi Binding
 
-This binding allows openHAB to communicate with the public API from myenergi Ltd. (https://myenergi.info), a manufacturer of electric vehicle chargers (Zappi) and solar energy diverters (Eddi):
+This binding allows openHAB to communicate with the public API from myenergi Ltd. ([https://myenergi.info](https://myenergi.info)), a manufacturer of electric vehicle chargers (Zappi) and solar energy diverters (Eddi):
 
 - Retrieval of current energy readings (grid, solar, EV charger)
 - Control charging status and boost modes for Zappi
@@ -22,10 +22,10 @@ This binding supports the following thing types
 ## Discovery
 
 Once the `bridge` is configured with myenergi username and password, the various devices will be discovered automatically and added to the Inbox.
- 
+
 ## Thing Configuration
 
-#### Manual configuration
+### Manual configuration
 
 For the identifier of the devices, the corresponding serial number is used.
 
@@ -41,7 +41,7 @@ Bridge myenergi:bridge:api "MyEnergi API Bridge" [ hubSerialNumber="<the serial 
 
 The following channels are defined. Except for the bridge refresh channel, all are read-only.
 
-####  Zappi
+### Zappi
 
 | channel             | type                     | description                                                     |
 |---------------------|--------------------------|-----------------------------------------------------------------|
@@ -76,7 +76,7 @@ The following channels are defined. Except for the bridge refresh channel, all a
 | clamp-name6         | String                   | A name for the clamp (set through app, e.g. "Solar Generation". |
 | clamp-power6        | Number:Power             | The power measured by the clamp.                                |
 
-#### Eddi
+### Eddi
 
 | channel             | type                     | description                                                     |
 |---------------------|--------------------------|-----------------------------------------------------------------|
@@ -106,7 +106,7 @@ The following channels are defined. Except for the bridge refresh channel, all a
 | clamp-name3         | String                   | A name for the clamp (set through app, e.g. "Solar Generation". |
 | clamp-power3        | Number:Energy            | The amount of energy measured by the clamp.                     |
 
-####  Harvi
+### Harvi
 
 | channel             | type                     | description                                                     |
 |---------------------|--------------------------|-----------------------------------------------------------------|
@@ -127,7 +127,7 @@ Zappi
   setChargingMode(ZappiChargingMode chargingMode)
   setTimedBoost(int slot, DayOfWeek dayOfWeek, int startHour, int startMinute, Duration duration)
 
-Eddi 
+Eddi
   setBoost(int heater, int duration)
   cancelBoost(int heater)
 

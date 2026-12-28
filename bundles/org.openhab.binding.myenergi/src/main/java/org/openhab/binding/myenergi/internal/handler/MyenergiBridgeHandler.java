@@ -77,13 +77,12 @@ public class MyenergiBridgeHandler extends BaseBridgeHandler implements ConfigSt
         MyenergiBridgeConfiguration config = getConfigAs(MyenergiBridgeConfiguration.class);
 
         if (config.hubSerialNumber.isEmpty() || config.password.isEmpty()) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
+            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR,
                     "@text/offline.conf-error-missing-hubSerialNumber-or-password");
             return;
         }
         if (config.refreshInterval < 1) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
-                    "@text/offline.conf-error-invalid-refresh-intervals");
+            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-invalid-refresh-intervals");
             return;
         }
 
@@ -96,12 +95,10 @@ public class MyenergiBridgeHandler extends BaseBridgeHandler implements ConfigSt
             logger.debug("Cache update successful, setting bridge status to ONLINE");
             updateStatus(ThingStatus.ONLINE);
         } catch (AuthenticationException e) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
-                    "@text/offline.conf-error-authentication");
+            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-authentication");
             return;
         } catch (ApiException e) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.COMMUNICATION_ERROR,
-                    "@text/offline.comm-error-general");
+            updateStatus(ThingStatusDetail.COMMUNICATION_ERROR, "@text/offline.comm-error-general");
         }
 
         ScheduledFuture<?> job = devicePollingJob;
@@ -116,8 +113,7 @@ public class MyenergiBridgeHandler extends BaseBridgeHandler implements ConfigSt
                     }
                 } catch (ApiException e) {
                     logger.warn("Exception from API - {}", getThing().getUID(), e);
-                    updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.COMMUNICATION_ERROR,
-                            "@text/offline.comm-error-general");
+                    updateStatus(ThingStatusDetail.COMMUNICATION_ERROR, "@text/offline.comm-error-general");
                 }
             }, config.refreshInterval, config.refreshInterval, TimeUnit.HOURS);
             logger.debug("Bridge device topology polling job every {} hours", config.refreshInterval);

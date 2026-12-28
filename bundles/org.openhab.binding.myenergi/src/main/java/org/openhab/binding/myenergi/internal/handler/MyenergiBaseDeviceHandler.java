@@ -85,8 +85,7 @@ public abstract class MyenergiBaseDeviceHandler extends BaseThingHandler impleme
 
         MyenergiDeviceConfiguration config = getConfigAs(MyenergiDeviceConfiguration.class);
         if (config.refreshInterval < 10) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
-                    "@text/offline.conf-error-invalid-refresh-intervals");
+            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-invalid-refresh-intervals");
             return;
         }
 
@@ -103,8 +102,7 @@ public abstract class MyenergiBaseDeviceHandler extends BaseThingHandler impleme
                     }
                 } catch (ApiException e) {
                     logger.warn("Exception from API - {}", getThing().getUID(), e);
-                    updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.COMMUNICATION_ERROR,
-                            "@text/offline.comm-error-general");
+                    updateStatus(ThingStatusDetail.COMMUNICATION_ERROR, "@text/offline.comm-error-general");
                 }
             }, config.refreshInterval, config.refreshInterval, TimeUnit.SECONDS);
             logger.debug("Device polling job every {} seconds", config.refreshInterval);
@@ -136,7 +134,7 @@ public abstract class MyenergiBaseDeviceHandler extends BaseThingHandler impleme
         logger.info("bridgeStatusChanged to: {}", bridgeStatusInfo.getStatus().toString());
         logger.info("bridgeStatusChanged to: {}", bridgeStatusInfo.getStatus().toString());
         if (bridgeStatusInfo.getStatus() != ThingStatus.ONLINE) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.BRIDGE_OFFLINE, "@text/offline.bridge-offline");
+            updateStatus(ThingStatusDetail.BRIDGE_OFFLINE, "@text/offline.bridge-offline");
             // this.dispose();
         } else {
             updateStatus(ThingStatus.ONLINE);

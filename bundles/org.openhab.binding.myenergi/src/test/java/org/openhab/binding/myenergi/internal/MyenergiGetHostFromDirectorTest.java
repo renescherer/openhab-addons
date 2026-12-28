@@ -13,13 +13,9 @@
 package org.openhab.binding.myenergi.internal;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
-import org.eclipse.jdt.annotation.Nullable;
 import org.eclipse.jetty.client.HttpClient;
-import org.eclipse.jetty.http2.client.HTTP2Client;
-import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openhab.core.io.net.http.HttpClientFactory;
 
 /**
  * The {@link MyenergiGetHostFromDirectorTest} is a test class for {@link MyEnergiGetHostFromDirector}.
@@ -28,36 +24,6 @@ import org.openhab.core.io.net.http.HttpClientFactory;
  */
 @NonNullByDefault
 class MyenergiGetHostFromDirectorTest {
-
-    class HttpClientFactoryForTest implements HttpClientFactory {
-
-        @Override
-        public HttpClient createHttpClient(String consumerName) {
-            SslContextFactory.Client sslContextFactory = new SslContextFactory.Client();
-            // sslContextFactory.setTrustAll(true); // you might want to think about this first
-            return new HttpClient(sslContextFactory);
-        }
-
-        @Override
-        public HttpClient getCommonHttpClient() {
-            return new HttpClient();
-        }
-
-        @Override
-        public HttpClient createHttpClient(String consumerName, @Nullable SslContextFactory sslContextFactory) {
-            return createHttpClient(consumerName);
-        }
-
-        @Override
-        public HTTP2Client createHttp2Client(String consumerName) {
-            return new HTTP2Client();
-        }
-
-        @Override
-        public HTTP2Client createHttp2Client(String consumerName, @Nullable SslContextFactory sslContextFactory) {
-            return new HTTP2Client();
-        }
-    }
 
     /**
      * There is no password check at director.myenergi.net. So, the password can be left empty.
@@ -68,8 +34,7 @@ class MyenergiGetHostFromDirectorTest {
      */
     @Test
     void testGetHostName() throws Exception {
-        HttpClient client = new HttpClientFactoryForTest()
-                .createHttpClient(MyenergiGetHostFromDirectorTest.class.getSimpleName());
+        HttpClient client = new HttpClient();
         try {
             client.start();
             String hostName = new MyenergiGetHostFromDirector().getHostName(client, "12215753");
